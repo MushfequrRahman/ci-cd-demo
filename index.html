@@ -1,1 +1,107 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CI/CD Demo</title></head><body><h1>Hello, CI/CD!</h1><p>Our demo site passed the pipeline.</p></body></html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CI/CD Demo</title>
+  <style>
+    :root { color-scheme: light; --ink: #17233b; --muted: #52627a; --blue: #3157d5; --line: #dce4f0; --paper: #f6f8fc; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: -.02em; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; color: #fff; background: var(--blue); border-radius: 10px; font-size: 14px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; font-size: .9rem; font-weight: 650; color: var(--muted); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--blue); }
+    .hero { padding: clamp(55px, 8vw, 100px) 0; background: radial-gradient(circle at 78% 20%, #dce8ff 0, transparent 33%), linear-gradient(135deg, #f8faff, #eef3ff); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+    .eyebrow { color: var(--blue); font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 18px; font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -.055em; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -.04em; }
+    h3 { margin-bottom: 8px; font-size: 1.15rem; }
+    .lead { max-width: 36rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px; border: 1px solid var(--blue); border-radius: 12px; background: var(--blue); color: white; text-decoration: none; font-weight: 700; }
+    .button.secondary { color: var(--blue); background: white; }
+    .button:hover { filter: brightness(.94); }
+    :focus-visible { outline: 3px solid #ed9c39; outline-offset: 4px; }
+    .flow { padding: clamp(22px, 4vw, 34px); background: #fff; border: 1px solid #dfe7f5; border-radius: 24px; box-shadow: 0 24px 70px rgba(47, 75, 140, .14); }
+    .flow-title { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 20px; font-size: .82rem; font-weight: 750; color: var(--muted); }
+    .pill { color: #1c776a; background: #e5f6f1; border-radius: 99px; padding: 3px 10px; }
+    .flow-step { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .num { flex: 0 0 42px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: var(--blue); background: #edf2ff; font-weight: 800; }
+    .flow-step strong, .flow-step span { display: block; }
+    .flow-step span { color: var(--muted); font-size: .88rem; }
+    section { padding: clamp(60px, 8vw, 100px) 0; }
+    .section-head { max-width: 640px; margin-bottom: 34px; }
+    .section-head p, .card p, .try p, .try li { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+    .card .num { margin-bottom: 22px; }
+    .card p { margin-bottom: 0; }
+    .try { background: #e9effc; }
+    .try-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .steps { margin: 0; padding: 26px 30px 26px 48px; border: 1px solid var(--line); border-radius: 20px; background: white; }
+             .steps li { padding: 7px 0 7px 6px; }
+    .steps strong { color: var(--ink); }
+    footer { padding: 28px 0; color: var(--muted); font-size: .88rem; background: #fff; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 760px) { .hero-grid, .try-grid { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; } .nav { padding: 14px 0; } .nav-links { gap: 14px; } }
+    @media (max-width: 420px) { .wrap { width: calc(100% - 28px); } .nav { align-items: flex-start; flex-direction: column; } .actions .button { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">C</span> CI/CD Demo</a>
+      <nav class="nav-links" aria-label="Main navigation"><a href="#pipeline">The pipeline</a><a href="#try">Try it</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">A little journey from code to live</p>
+          <h1>Hello, CI/CD!</h1>
+          <p class="lead">A simple demo of how a change can be checked, built, and delivered to the web. Follow the steps and see continuous delivery in action.</p>
+          <div class="actions"><a class="button" href="#pipeline">Explore the pipeline &rarr;</a><a class="button secondary" href="#try">Try a change</a></div>
+        </div>
+        <div class="flow" aria-label="Pipeline overview">
+          <div class="flow-title"><span>THE WORKFLOW</span><span class="pill">GitHub Actions</span></div>
+          <div class="flow-step"><div class="num">01</div><div><strong>Code</strong><span>Make and commit a change</span></div></div>
+          <div class="flow-step"><div class="num">02</div><div><strong>Test &amp; build</strong><span>Check and package the site</span></div></div>
+          <div class="flow-step"><div class="num">03</div><div><strong>Deploy</strong><span>Publish with GitHub Pages</span></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="pipeline">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">The pipeline</p><h2>A small change, a reliable journey.</h2><p>CI/CD automates the path from an update to a published site. Here is what this demo does.</p></div>
+        <div class="cards">
+          <article class="card"><div class="num">01</div><h3>Commit</h3><p>Push a change to the main branch. GitHub Actions starts the workflow automatically.</p></article>
+          <article class="card"><div class="num">02</div><h3>Check &amp; build</h3><p>A Python script checks the page title and heading, then copies the site into a build folder.</p></article>
+          <article class="card"><div class="num">03</div><h3>Deploy</h3><p>After the build succeeds, the workflow publishes the artifact to GitHub Pages.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="try" id="try">
+      <div class="wrap try-grid">
+        <div><p class="eyebrow">Your turn</p><h2>Make a change. Watch it travel.</h2><p>Try a small edit and follow the workflow in the repository. If a check fails, fix the change and commit again.</p><a class="button secondary" href="https://github.com/MushfequrRahman/ci-cd-demo/actions">View workflow runs &rarr;</a></div>
+        <ol class="steps">
+          <li><strong>Edit the page.</strong> Change content in index.html.</li>
+          <li><strong>Commit to main.</strong> This triggers the workflow.</li>
+          <li><strong>Check Actions.</strong> Watch the build and deploy jobs, then refresh the site.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><strong>CI/CD Demo</strong><span>A small project for learning, one change at a time.</span></div></footer>
+</body>
+</html>
