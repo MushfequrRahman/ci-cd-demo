@@ -31,3 +31,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        # Temporary: hide DEP0040 until deploy-pages fixes the dependency.
+        env:
+          NODE_OPTIONS: --disable-warning=DEP0040
